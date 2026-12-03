@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 interface Author {
   name: string;
   jobTitle?: string | null;
@@ -16,7 +18,13 @@ export default function BlogAuthorCard({ author }: { author: Author }) {
       <div className="blog-author-body">
         <div className="blog-author-avatar">
           {author.avatarUrl ? (
-            <img src={author.avatarUrl} alt={author.name} />
+            <Image
+              src={author.avatarUrl}
+              alt={author.name}
+              fill={true}
+              sizes="56px"
+              loading="lazy"
+            />
           ) : (
             <span className="blog-author-avatar-placeholder">{author.name.slice(0, 1)}</span>
           )}

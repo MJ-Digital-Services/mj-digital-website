@@ -11,7 +11,7 @@ export default function BlogListing({
   grouped: GroupedBlogs[];
   categories: BlogCategory[];
 }) {
-  console.log('categories: ', categories);
+
   const [selectedCategory, setSelectedCategory] = useState('all');
 
   const blogs = useMemo(() => grouped.flatMap((group) => group.blogs), [grouped]);
@@ -30,7 +30,9 @@ export default function BlogListing({
       <div className="blog-results" aria-live="polite">
         {visibleBlogs.length > 0 ? (
           <div className="blog-grid">
-            {visibleBlogs.map((blog) => <BlogCard key={blog._id} blog={blog} />)}
+            {visibleBlogs.map((blog, index) => (
+              <BlogCard key={blog._id} blog={blog} priority={index === 0} />
+            ))}
           </div>
         ) : (
           <p className="blog-empty">

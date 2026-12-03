@@ -3328,6 +3328,7 @@ img { max-width: 100%; display: block; }
 }
 
 .blog-card-image {
+  position: relative;
   width: 100%;
   height: 200px;
   overflow: hidden;
@@ -3435,6 +3436,7 @@ img { max-width: 100%; display: block; }
 /* Sits inside .blog-post-container (after the meta row), so it's always the
    same width as the article grid below it — never full page width. */
 .blog-post-cover {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -3953,6 +3955,7 @@ img { max-width: 100%; display: block; }
 }
 
 .blog-author-avatar {
+  position: relative;
   width: 56px;
   height: 56px;
   flex-shrink: 0;
@@ -4086,6 +4089,7 @@ img { max-width: 100%; display: block; }
 }
 
 .blog-aside-related-thumb {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
