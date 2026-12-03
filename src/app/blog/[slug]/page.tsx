@@ -92,17 +92,24 @@ export default async function BlogDetailPage({
       })
     : '';
 
-  let relatedPosts = (blog.relatedPosts || []).slice(0, 3);
-  if (relatedPosts.length === 0) {
+  const relatedPosts = (blog.relatedPosts || [])
+    .filter((post: any) => post.slug !== slug)
+    .slice(0, 3);
+
+  let categoryRelatedPosts: any[] = [];
+  if (categorySlug) {
     try {
-      const recent = await getBlogs({
-        limit: '4',
-        category: categorySlug, // ← only same category
-      });
-      relatedPosts = recent.blogs
-        .filter((p: any) => p.slug !== slug)
+      const categoryResult = await getBlogs({ limit: '8', category: categorySlug });
+      categoryRelatedPosts = categoryResult.blogs
+        .filter((post: any) => post.slug !== slug)
+        .filter((post: any) => !relatedPosts.some((related: any) => related.slug === post.slug))
         .slice(0, 3)
-        .map((p: any) => ({ slug: p.slug, title: p.title, coverImage: p.coverImage, coverImageThumbnail: p.coverImageThumbnail }));
+        .map((post: any) => ({
+          slug: post.slug,
+          title: post.title,
+          coverImage: post.coverImage,
+          coverImageThumbnail: post.coverImageThumbnail,
+        }));
     } catch {}
   }
 
@@ -219,6 +226,7 @@ export default async function BlogDetailPage({
 
           {/* Title */}
           <h1 className="blog-post-title">{blog.title}</h1>
+          {blog.excerpt && <p className="blog-post-excerpt">{blog.excerpt}</p>}
 
           {/* Meta */}
           <div className="blog-post-meta">
@@ -313,6 +321,36 @@ export default async function BlogDetailPage({
                       </Link>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {categoryName && (
+                <div className="blog-aside-section">
+                  <h2 className="blog-aside-title">More in {categoryName}</h2>
+                  {categoryRelatedPosts.length > 0 ? (
+                    <div className="blog-aside-related-list">
+                      {categoryRelatedPosts.map((post: any) => (
+                        <Link
+                          key={post.slug}
+                          href={`/blog/${post.slug}`}
+                          className="blog-aside-related-card"
+                        >
+                          <div className="blog-aside-related-thumb">
+                            {post.coverImage ? (
+                              <img src={post.coverImageThumbnail ?? post.coverImage} alt={post.title} />
+                            ) : (
+                              <span className="blog-aside-related-thumb-empty">MJ</span>
+                            )}
+                          </div>
+                          <div className="blog-aside-related-body">
+                            <span className="blog-aside-related-text">{post.title}</span>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="blog-aside-empty">No other posts in this category yet.</p>
+                  )}
                 </div>
               )}
 

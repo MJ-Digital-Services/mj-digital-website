@@ -7,7 +7,7 @@ interface Author {
 }
 
 export default function BlogAuthorCard({ author }: { author: Author }) {
-  if (!author.jobTitle && !author.bio && !author.linkedinUrl) return null;
+  if (!author.name) return null;
 
   return (
     <section className="blog-author-card">
