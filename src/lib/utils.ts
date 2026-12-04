@@ -4,3 +4,7 @@ import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
+
+export function capitalizeFirstLetter(value: string | null | undefined) {
+  return value ? value.charAt(0).toLocaleUpperCase() + value.slice(1) : "";
+}

@@ -16,6 +16,7 @@ import {
 import type { Metadata } from "next";
 import BlogFAQs from "@/components/blog/BlogFAQs";
 import Image from "next/image";
+import { capitalizeFirstLetter } from "@/lib/utils";
 
 export async function generateStaticParams() {
   try {
@@ -94,8 +95,9 @@ export default async function BlogDetailPage({
     notFound();
   }
 
-  const categoryName =
+  const rawCategoryName =
     typeof blog.category === "object" ? blog.category.name : blog.category;
+  const categoryName = capitalizeFirstLetter(rawCategoryName);
   const categorySlug =
     typeof blog.category === "object" ? blog.category.slug : blog.category;
 
