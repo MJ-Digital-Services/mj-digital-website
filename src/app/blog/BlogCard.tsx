@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, Clock } from 'lucide-react';
 import type { Blog } from '@/lib/blogApi';
+import { capitalizeFirstLetter } from '@/lib/utils';
 
 export function BlogCard({ blog, priority = false }: { blog: Blog; priority?: boolean }) {
   return (
@@ -23,7 +24,9 @@ export function BlogCard({ blog, priority = false }: { blog: Blog; priority?: bo
       <div className="blog-card-body">
         <div className="blog-card-meta">
           {blog.category?.name && (
-            <span className="blog-card-category">{blog.category.name}</span>
+            <span className="blog-card-category">
+              {capitalizeFirstLetter(blog.category.name)}
+            </span>
           )}
           {blog.readTime && (
             <span className="blog-card-readtime">

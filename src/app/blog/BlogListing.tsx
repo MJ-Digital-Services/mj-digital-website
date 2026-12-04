@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { BlogCategory, GroupedBlogs } from '@/lib/blogApi';
+import { capitalizeFirstLetter } from '@/lib/utils';
 import { BlogCard } from './BlogCard';
 
 export default function BlogListing({
@@ -61,7 +62,7 @@ export default function BlogListing({
               aria-pressed={selectedCategory === category.slug}
               onClick={() => setSelectedCategory(category.slug)}
             >
-              <span>{category.name}</span>
+              <span>{capitalizeFirstLetter(category.name)}</span>
               <span className="blog-category-count">{categoryCounts.get(category.slug) ?? 0}</span>
             </button>
           ))}
